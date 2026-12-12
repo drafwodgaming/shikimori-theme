@@ -1028,3 +1028,30 @@ html:root {
     font-size: 8px;
   }
 }
+
+/* =========================================================
+   SHIKIMORI HISTORY — CLEAN ENTRIES
+   Скрытие описаний событий
+========================================================= */
+
+/* Скрываем текст события */
+.history-page .b-user_history-line > span {
+  font-size: 0 !important;
+}
+
+/* Возвращаем видимость названия произведения */
+.history-page .b-user_history-line > span > a {
+  font-size: 13px !important;
+  line-height: 1.5;
+}
+
+/* Сохраняем плашки типа произведения */
+.history-page .b-user_history-line > span > a::before {
+  font-size: 9px !important;
+}
+
+/* Не показываем лишние пробелы и переносы */
+.history-page .b-user_history-line > span {
+  white-space: normal;
+}
+
