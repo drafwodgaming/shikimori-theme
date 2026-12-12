@@ -806,18 +806,20 @@ html:root {
 }
 
 
+
 /* =========================================================
    SHIKIMORI HISTORY — DARK BLUE REFINED
 ========================================================= */
 
-/* Общий вид записи */
+/* Запись истории */
 .history-page .b-user_history-line {
   position: relative;
   display: flex;
   align-items: center;
+  flex-wrap: nowrap;
   gap: 12px;
   box-sizing: border-box;
-
+  min-width: 0;
   min-height: 48px;
   margin: 5px 0;
   padding: 9px 13px;
@@ -834,7 +836,7 @@ html:root {
     box-shadow 0.18s ease;
 }
 
-/* Hover записи */
+/* Наведение */
 .history-page .b-user_history-line:hover {
   background: #172440;
   border-color: #345b9b;
@@ -843,32 +845,63 @@ html:root {
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
 }
 
-/* Дата */
+/* Дата и время — фиксированная ширина */
 .history-page .b-user_history-line .date {
-  flex: 0 0 auto;
-  min-width: 116px;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: flex-start;
+  flex: 0 0 150px !important;
+  width: 150px;
+  min-width: 150px;
+  max-width: 150px;
+  box-sizing: border-box;
+
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+
   color: #8198c2;
   font-size: 0;
-  opacity: 0.9;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: visible;
+  opacity: 0.95;
 }
 
-/* Дата и время */
-.history-page .b-user_history-line .date::before,
-.history-page .b-user_history-line .date::after {
-  color: #91a9d2;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0;
-}
-
-/* Разделитель даты */
+/* Дата */
 .history-page .b-user_history-line .date::before {
+  position: static !important;
+  display: inline-block !important;
+  flex: 0 0 auto;
+  margin: 0 !important;
+  padding: 0 !important;
+
   color: #a9c3ed;
+  font-size: 11px !important;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
 }
 
 /* Время */
 .history-page .b-user_history-line .date::after {
+  position: static !important;
+  display: inline-block !important;
+  flex: 0 0 auto;
+  margin: 0 !important;
+  padding: 0 !important;
+
   color: #7186ad;
+  font-size: 11px !important;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* Контейнер названия */
+.history-page .b-user_history-line > span:not(.date) {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 /* Названия произведений */
@@ -877,14 +910,15 @@ html:root {
   font-weight: 500;
   text-decoration: none;
   transition: color 0.18s ease;
+  overflow-wrap: anywhere;
 }
 
 .history-page .b-user_history-line span > a:hover {
   color: #8ebaff;
 }
 
-/* Тип произведения */
-.history-page span > a:before {
+/* Общий вид плашек типов */
+.history-page .b-user_history-line span > a::before {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -917,7 +951,7 @@ html:root {
 }
 
 /* Аниме */
-.history-page a[href^="/a"]:before {
+.history-page a[href^="/a"]::before {
   content: "Аниме";
   background: #192e50;
   border-color: #355b91;
@@ -925,7 +959,7 @@ html:root {
 }
 
 /* Манга */
-.history-page a[href^="/m"]:before {
+.history-page a[href^="/m"]::before {
   content: "Манга";
   background: #202b48;
   border-color: #465d88;
@@ -933,7 +967,7 @@ html:root {
 }
 
 /* Ранобэ */
-.history-page a[href^="/r"]:before {
+.history-page a[href^="/r"]::before {
   content: "Ранобэ";
   background: #292747;
   border-color: #57518b;
@@ -941,44 +975,53 @@ html:root {
 }
 
 /* Английская локализация */
-[data-locale="en"] .history-page a[href^="/a"]:before {
+[data-locale="en"] .history-page a[href^="/a"]::before {
   content: "Anime";
 }
 
-[data-locale="en"] .history-page a[href^="/m"]:before {
+[data-locale="en"] .history-page a[href^="/m"]::before {
   content: "Manga";
 }
 
-[data-locale="en"] .history-page a[href^="/r"]:before {
+[data-locale="en"] .history-page a[href^="/r"]::before {
   content: "Ranobe";
 }
 
-/* Hover плашек */
-.history-page span > a:hover:before {
+/* Наведение плашек */
+.history-page .b-user_history-line span > a:hover::before {
   background: #294675;
   border-color: #6799df;
   color: #e4efff;
   box-shadow: 0 0 8px rgba(75, 130, 210, 0.16);
 }
 
-/* Ссылки внутри истории */
+/* Ссылки истории */
 .history-page .b-user_history-line a {
   text-decoration: none;
 }
 
-/* Адаптация */
+/* Мобильная адаптация */
 @media screen and (max-width: 767px) {
   .history-page .b-user_history-line {
-    gap: 7px;
+    gap: 8px;
     min-height: 44px;
     padding: 8px 9px;
   }
 
   .history-page .b-user_history-line .date {
-    min-width: 105px;
+    flex-basis: 135px !important;
+    width: 135px;
+    min-width: 135px;
+    max-width: 135px;
+    gap: 5px;
   }
 
-  .history-page span > a:before {
+  .history-page .b-user_history-line .date::before,
+  .history-page .b-user_history-line .date::after {
+    font-size: 10px !important;
+  }
+
+  .history-page .b-user_history-line span > a::before {
     min-width: 56px;
     margin-right: 5px;
     padding: 0 5px;
